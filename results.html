@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Results — {{ poll.question }}</h2>
+  <div class="card">
+    {% if total_votes == 0 %}
+      <p>No votes yet.</p>
+    {% else %}
+      <ul class="results">
+        {% for opt in options %}
+          <li>
+            <strong>{{ opt.text }}</strong>
+            <div class="bar" style="width: {{ (opt.count / (total_votes if total_votes>0 else 1))*100 }}%;">{{ opt.count }} votes</div>
+          </li>
+        {% endfor %}
+      </ul>
+      <p>Total votes: {{ total_votes }}</p>
+    {% endif %}
+  </div>
+  <p><a href="{{ url_for('index') }}">Back to polls</a></p>
+{% endblock %}

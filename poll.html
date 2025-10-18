@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>{{ poll.question }}</h2>
+  <div class="meta">Created: {{ poll.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+
+  {% if voted %}
+    <p>You already voted. <a href="{{ url_for('results', poll_id=poll.id) }}">See results</a>.</p>
+  {% else %}
+    <form method="post" class="card">
+      {% for opt in poll.options %}
+        <label class="option">
+          <input type="radio" name="option" value="{{ opt.id }}" required> {{ opt.text }}
+        </label>
+      {% endfor %}
+      <button type="submit">Vote</button>
+    </form>
+  {% endif %}
+{% endblock %}

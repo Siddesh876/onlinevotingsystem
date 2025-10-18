@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Create Poll</h2>
+  <form method="post" class="card">
+    <label>Question
+      <input type="text" name="question" required>
+    </label>
+    <label>Options (one per line) — at least 2
+      <textarea name="options" rows="6" required placeholder="Option 1\nOption 2\nOption 3"></textarea>
+    </label>
+    <button type="submit">Create Poll</button>
+  </form>
+{% endblock %}
